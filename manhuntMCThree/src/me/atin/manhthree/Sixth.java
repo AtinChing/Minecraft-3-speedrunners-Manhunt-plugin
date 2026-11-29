@@ -47,7 +47,7 @@ public class Sixth extends JavaPlugin implements Listener{
 			Action action = event.getAction();
 			Player player = event.getPlayer();
 			ItemStack item = event.getItem();
-			if(item.getType() == Material.COMPASS && (action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK) && !(player == vict1 || player == vict2 || player == vict3)) {
+			if(item != null && item.getType() == Material.COMPASS && (action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK) && !(player == vict1 || player == vict2 || player == vict3)) {
 				currenttarget = Switcher(turn); 
 				loc = currenttarget.getLocation();
 				if(currenttarget == vict1) {
@@ -107,7 +107,7 @@ public class Sixth extends JavaPlugin implements Listener{
 	public void onCraft(CraftItemEvent event) {
 		if(manhuntIsOn) {
 		ItemStack item = event.getInventory().getResult();
-			if(item.getType() == Material.COMPASS) {
+			if(item != null && item.getType() == Material.COMPASS) {
 				event.setCancelled(true);
 			}
 		}
@@ -118,10 +118,13 @@ public class Sixth extends JavaPlugin implements Listener{
 			Player p = (Player) event.getWhoClicked(); // The player who clicked on the item
 			ItemStack item = event.getCurrentItem(); // Item that the players clicked on
 			InventoryType it = event.getInventory().getType(); // The inventory type of the block open.
+			if(item == null) {
+				return;
+			}
 			if(item.getType() == Material.COMPASS && (p == vict1 || p == vict2 || p == vict3)) {
 				event.setCancelled(true); // Cancel this event if a target/speedrunner tries to click on a compass in a chest or their inventory.
 			}
-			else if(!(p == vict1 || p == vict2 || p == vict3) && !(it.equals(InventoryType.PLAYER))) {
+			else if(item.getType() == Material.COMPASS && !(p == vict1 || p == vict2 || p == vict3) && !(it.equals(InventoryType.PLAYER))) {
 				event.setCancelled(true); // Prevents the hunter from getting a compass from a chest or any other storage item (meaning they can only click and move the compass around in their own inventory.)
 			}
 		}

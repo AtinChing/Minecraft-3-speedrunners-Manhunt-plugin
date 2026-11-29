@@ -36,9 +36,16 @@ public class target3 implements CommandExecutor{
 				return true;
 			}
 			else if(args.length == 3) {
-				plugin.vict1 = Bukkit.getPlayer(args[0]); // Setting the player values.
-				plugin.vict2 = Bukkit.getPlayer(args[1]);
-				plugin.vict3 = Bukkit.getPlayer(args[2]);
+				Player v1 = Bukkit.getPlayer(args[0]);
+				Player v2 = Bukkit.getPlayer(args[1]);
+				Player v3 = Bukkit.getPlayer(args[2]);
+				if(v1 == null || v2 == null || v3 == null) {
+					p.sendMessage(ChatColor.RED + "All 3 target players must be online!");
+					return true;
+				}
+				plugin.vict1 = v1; // Setting the player values.
+				plugin.vict2 = v2;
+				plugin.vict3 = v3;
 				
 				
 				plugin.turn = 1;
